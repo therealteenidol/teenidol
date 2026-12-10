@@ -1478,9 +1478,28 @@ input[type="radio"] {
     font-weight: 600;
 }
 
-.study-topic > p {
+.study-topic-content {
     padding: 0 0 0.9rem 1rem;
     color: var(--text-secondary);
+}
+
+.study-topic-content h3 {
+    margin: 0.75rem 0 0.25rem;
+    color: var(--text-primary);
+    font-size: 0.95rem;
+}
+
+.study-topic-content p {
+    margin: 0 1rem 0.75rem 0;
+    line-height: 1.7;
+}
+
+.study-topic-content .study-topic-scope {
+    padding: 0.65rem 0.75rem;
+    border-left: 3px solid var(--accent-color);
+    background: var(--accent-light);
+    color: var(--text-primary);
+    font-size: 0.88rem;
 }
 
 .info-box-highlight {

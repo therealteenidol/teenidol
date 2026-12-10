@@ -440,16 +440,35 @@ function renderizarTemario() {
         bloqueDetails.appendChild(bloqueSummary);
 
         bloque.temas.forEach(tema => {
+            const apartados = window.CONTENIDOS_ESTUDIO && window.CONTENIDOS_ESTUDIO[tema.id];
+            if (!apartados || apartados.length === 0) {
+                throw new Error(`Faltan los apuntes de estudio para ${tema.id}.`);
+            }
+
             const temaDetails = document.createElement("details");
             temaDetails.className = "study-topic";
-            temaDetails.dataset.searchText = `${bloque.nombre} Tema ${tema.numero} ${tema.nombre}`.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+            temaDetails.dataset.searchText = `${bloque.nombre} Tema ${tema.numero} ${tema.nombre} ${apartados.map(apartado => `${apartado.titulo} ${apartado.texto}`).join(" ")}`.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
             const temaSummary = document.createElement("summary");
             temaSummary.textContent = `Tema ${tema.numero}`;
-            const temaContenido = document.createElement("p");
-            temaContenido.textContent = tema.nombre;
+            temaDetails.appendChild(temaSummary);
 
-            temaDetails.append(temaSummary, temaContenido);
+            const temaContenido = document.createElement("div");
+            temaContenido.className = "study-topic-content";
+            const programaOficial = document.createElement("p");
+            programaOficial.className = "study-topic-scope";
+            programaOficial.textContent = `Epígrafe oficial: ${tema.nombre}`;
+            temaContenido.appendChild(programaOficial);
+
+            apartados.forEach(apartado => {
+                const heading = document.createElement("h3");
+                heading.textContent = apartado.titulo;
+                const paragraph = document.createElement("p");
+                paragraph.textContent = apartado.texto;
+                temaContenido.append(heading, paragraph);
+            });
+
+            temaDetails.appendChild(temaContenido);
             bloqueDetails.appendChild(temaDetails);
         });
 

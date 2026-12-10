@@ -271,7 +271,8 @@ const state = {
     temporizadorId: null,
     tiempoRestanteSegundos: 0,
     supuestoBloqueSeleccionado: "bloque-3",
-    escenarioSupuesto: null
+    escenarioSupuesto: null,
+    tipoSimulacro: null
 };
 
 // ============================================================
@@ -795,16 +796,18 @@ document.getElementById("btn-siguiente-pregunta").addEventListener("click", () =
 // ============================================================
 // 9. SIMULACRO Y TEMPORIZADOR
 // ============================================================
-function iniciarSimulacro(preguntasParte1, preguntasParte2, duracionMinutos, escenario) {
+function iniciarSimulacro(preguntasParte1, preguntasParte2, duracionMinutos, escenario, tipo = "oficial") {
     state.preguntas = [...preguntasParte1, ...preguntasParte2];
     state.preguntaActualIndex = 0;
     state.respuestas = new Array(state.preguntas.length).fill(null);
     state.testEnCurso = true;
     state.modo = "simulacro";
+    state.tipoSimulacro = tipo;
     state.inicioTest = new Date();
     state.escenarioSupuesto = escenario;
 
-    document.getElementById("test-mode-badge").textContent = "Simulacro Oficial";
+    document.getElementById("test-mode-badge").textContent =
+        tipo === "segunda-parte" ? "Simulacro — Segunda Parte" : "Simulacro Oficial";
     document.getElementById("test-timer-container").classList.remove("hidden");
     document.getElementById("btn-dejar-blanco").classList.remove("hidden");
 
@@ -886,7 +889,7 @@ function finalizarExamen() {
     const registro = {
         id: "ex-" + Date.now(),
         fecha: new Date().toLocaleString("es-ES"),
-        tipo: state.modo,
+        tipo: state.tipoSimulacro === "segunda-parte" ? "segunda-parte" : state.modo,
         totalPreguntas: total,
         aciertos,
         errores,
@@ -1112,6 +1115,39 @@ function configurarEventosUI() {
         } catch (err) {
             mostrarLoader(false);
             alert("Error al generar el simulacro: " + err.message);
+        }
+    });
+
+    // Preparar solo la Segunda Parte práctica
+    document.getElementById("btn-simulacro-practica").addEventListener("click", async () => {
+        const supuestoBloqueVal = document.querySelector("input[name='supuesto-bloque']:checked").value;
+        const bloqueSupuestoObj = TEMARIO.find(b => b.id === supuestoBloqueVal);
+
+        const temasSupuesto = bloqueSupuestoObj.temas.map(t => ({
+            bloqueNombre: bloqueSupuestoObj.nombre,
+            temaNumero: t.numero,
+            temaNombre: t.nombre,
+            contenido: t.contenido
+        }));
+
+        mostrarLoader(true, "Generando Segunda Parte práctica", "Creando el supuesto y sus 20 preguntas...");
+        try {
+            const p2Data = await solicitarPreguntasGemini(
+                temasSupuesto,
+                20,
+                true,
+                bloqueSupuestoObj.nombre
+            );
+
+            mostrarLoader(false);
+            if (p2Data.preguntas && p2Data.preguntas.length > 0) {
+                iniciarSimulacro([], p2Data.preguntas, 30, p2Data.escenario, "segunda-parte");
+            } else {
+                alert("No se pudo generar la Segunda Parte práctica.");
+            }
+        } catch (err) {
+            mostrarLoader(false);
+            alert("Error al generar la Segunda Parte práctica: " + err.message);
         }
     });
 

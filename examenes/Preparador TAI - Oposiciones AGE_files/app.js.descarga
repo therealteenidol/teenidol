@@ -1,6 +1,6 @@
 /**
  * PREPARADOR TAI - APLICACIÓN WEB DE PREPARACIÓN DE OPOSICIONES
- * Sistema Frontend puro con generación dinámica mediante Gemini API
+ * Sistema Frontend puro con generación dinámica mediante proveedores de IA
  */
 
 // ============================================================
@@ -246,6 +246,8 @@ const TEMARIO = [
 // ============================================================
 const STORAGE_KEYS = {
     API_KEY: "tai_api_key",
+    CLAUDE_API_KEY: "tai_claude_api_key",
+    AI_PROVIDER: "tai_ai_provider",
     HISTORIAL: "tai_historial",
     PREGUNTAS_FALLADAS: "tai_preguntas_falladas",
     CONFIGURACION: "tai_configuracion",
@@ -255,6 +257,11 @@ const STORAGE_KEYS = {
 const GEMINI_CONFIG = {
     model: "gemini-3.5-flash-lite",
     endpoint: "https://generativelanguage.googleapis.com/v1beta/models/"
+};
+
+const CLAUDE_CONFIG = {
+    model: "claude-sonnet-4-5-20250929",
+    endpoint: "https://api.anthropic.com/v1/messages"
 };
 
 // ============================================================
@@ -285,7 +292,6 @@ document.addEventListener("DOMContentLoaded", () => {
 function inicializarApp() {
     configurarNavegacion();
     cargarTema();
-    actualizarBadgeAPI();
     renderizarInicio();
     renderizarTemario();
     renderizarSelectorTemario();
@@ -376,14 +382,25 @@ document.getElementById("theme-toggle").addEventListener("click", () => {
 
 function actualizarBadgeAPI() {
     const badge = document.getElementById("api-status-badge");
-    const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
+    const proveedor = obtenerProveedorIA();
+    const apiKey = obtenerClaveAPI(proveedor);
     if (apiKey) {
-        badge.textContent = "API Configurada";
+        badge.textContent = `${proveedor === "claude" ? "Claude" : "Gemini"} configurado`;
         badge.className = "badge badge-success";
     } else {
-        badge.textContent = "API No Configurada";
+        badge.textContent = `${proveedor === "claude" ? "Claude" : "Gemini"} sin configurar`;
         badge.className = "badge badge-warning";
     }
+}
+
+function obtenerProveedorIA() {
+    const selector = document.getElementById("ai-provider-select");
+    return selector ? selector.value : (localStorage.getItem(STORAGE_KEYS.AI_PROVIDER) || "gemini");
+}
+
+function obtenerClaveAPI(proveedor) {
+    const storageKey = proveedor === "claude" ? STORAGE_KEYS.CLAUDE_API_KEY : STORAGE_KEYS.API_KEY;
+    return localStorage.getItem(storageKey);
 }
 
 // ============================================================
@@ -556,11 +573,13 @@ function renderizarSelectorTemario() {
 }
 
 // ============================================================
-// 7. GENERACIÓN DE PREGUNTAS CON GEMINI API
+// 7. GENERACIÓN DE PREGUNTAS CON IA
 // ============================================================
-async function solicitarPreguntasGemini(temasSeleccionados, numPreguntas, esSupuesto = false, bloqueSupuestoNombre = "") {
-    const apiKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
-    if (!apiKey) throw new Error("Debes configurar tu API Key de Gemini en el apartado de Configuración.");
+async function solicitarPreguntasIA(temasSeleccionados, numPreguntas, esSupuesto = false, bloqueSupuestoNombre = "") {
+    const proveedor = obtenerProveedorIA();
+    const apiKey = obtenerClaveAPI(proveedor);
+    const nombreProveedor = proveedor === "claude" ? "Claude" : "Gemini";
+    if (!apiKey) throw new Error(`Debes configurar tu API Key de ${nombreProveedor} en el apartado de Configuración.`);
 
     let contextoTemas = temasSeleccionados.map(t => 
         `BLOQUE: ${t.bloqueNombre}\nTEMA ${t.temaNumero}: ${t.temaNombre}\nCONTENIDO: ${t.contenido}`
@@ -627,25 +646,45 @@ Devuelve EXCLUSIVAMENTE un objeto JSON válido con esta estructura:
 }`;
     }
 
-    const url = `${GEMINI_CONFIG.endpoint}${GEMINI_CONFIG.model}:generateContent?key=${apiKey}`;
-
-    const response = await fetch(url, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-            contents: [{ parts: [{ text: prompt }] }],
-            generationConfig: { responseMimeType: "application/json" }
-        })
-    });
+    let response;
+    if (proveedor === "claude") {
+        response = await fetch(CLAUDE_CONFIG.endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "x-api-key": apiKey,
+                "anthropic-version": "2023-06-01",
+                "anthropic-dangerous-direct-browser-access": "true"
+            },
+            body: JSON.stringify({
+                model: CLAUDE_CONFIG.model,
+                max_tokens: 32000,
+                messages: [{ role: "user", content: prompt }]
+            })
+        });
+    } else {
+        const url = `${GEMINI_CONFIG.endpoint}${GEMINI_CONFIG.model}:generateContent?key=${apiKey}`;
+        response = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: { responseMimeType: "application/json" }
+            })
+        });
+    }
 
     if (!response.ok) {
         const errData = await response.json().catch(() => ({}));
-        throw new Error(errData.error?.message || `Error en la API de Gemini (${response.status})`);
+        const message = errData.error?.message || errData.message || `Error en la API de ${nombreProveedor} (${response.status})`;
+        throw new Error(message);
     }
 
     const data = await response.json();
-    const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!rawText) throw new Error("Respuesta vacía recibida de Gemini.");
+    const rawText = proveedor === "claude"
+        ? data.content?.filter(block => block.type === "text").map(block => block.text).join("\n")
+        : data.candidates?.[0]?.content?.parts?.[0]?.text;
+    if (!rawText) throw new Error(`Respuesta vacía recibida de ${nombreProveedor}.`);
 
     // Limpiar Markdown si existe
     let cleanedJson = rawText.trim();
@@ -1014,25 +1053,59 @@ function eliminarRegistroHistorial(index) {
 // 12. CONFIGURACIÓN Y MANEJO DE EVENTOS GENERALES
 // ============================================================
 function configurarEventosUI() {
-    // API Key Save / Delete
+    // API keys are stored separately for each provider.
+    const proveedorSelect = document.getElementById("ai-provider-select");
     const apiInput = document.getElementById("api-key-input");
-    const savedKey = localStorage.getItem(STORAGE_KEYS.API_KEY);
-    if (savedKey) apiInput.value = savedKey;
+    const proveedores = {
+        gemini: {
+            storageKey: STORAGE_KEYS.API_KEY,
+            label: "Gemini API Key:",
+            placeholder: "AIzaSy...",
+            help: "Consíguela en Google AI Studio ↗",
+            url: "https://aistudio.google.com/apikey"
+        },
+        claude: {
+            storageKey: STORAGE_KEYS.CLAUDE_API_KEY,
+            label: "Claude API Key:",
+            placeholder: "sk-ant-...",
+            help: "Consíguela en Anthropic Console ↗",
+            url: "https://console.anthropic.com/settings/keys"
+        }
+    };
+
+    function actualizarFormularioProveedor() {
+        const proveedor = proveedores[proveedorSelect.value];
+        localStorage.setItem(STORAGE_KEYS.AI_PROVIDER, proveedorSelect.value);
+        document.getElementById("api-key-label").textContent = proveedor.label;
+        apiInput.placeholder = proveedor.placeholder;
+        const link = document.getElementById("api-key-link");
+        link.href = proveedor.url;
+        link.textContent = proveedor.help;
+        apiInput.value = localStorage.getItem(proveedor.storageKey) || "";
+        actualizarBadgeAPI();
+    }
+
+    const proveedorGuardado = localStorage.getItem(STORAGE_KEYS.AI_PROVIDER);
+    proveedorSelect.value = proveedores[proveedorGuardado] ? proveedorGuardado : "gemini";
+    actualizarFormularioProveedor();
+    proveedorSelect.addEventListener("change", actualizarFormularioProveedor);
 
     document.getElementById("btn-save-api-key").addEventListener("click", () => {
         const val = apiInput.value.trim();
-        if (val) {
-            localStorage.setItem(STORAGE_KEYS.API_KEY, val);
-            actualizarBadgeAPI();
-            alert("API Key guardada correctamente.");
+        if (!val) {
+            alert("Introduce la clave de API antes de guardarla.");
+            return;
         }
+        localStorage.setItem(proveedores[proveedorSelect.value].storageKey, val);
+        actualizarBadgeAPI();
+        alert(`API Key de ${proveedorSelect.value === "claude" ? "Claude" : "Gemini"} guardada correctamente.`);
     });
 
     document.getElementById("btn-delete-api-key").addEventListener("click", () => {
-        localStorage.removeItem(STORAGE_KEYS.API_KEY);
+        localStorage.removeItem(proveedores[proveedorSelect.value].storageKey);
         apiInput.value = "";
         actualizarBadgeAPI();
-        alert("API Key eliminada.");
+        alert(`API Key de ${proveedorSelect.value === "claude" ? "Claude" : "Gemini"} eliminada.`);
     });
 
     document.getElementById("btn-toggle-api-key").addEventListener("click", () => {
@@ -1064,9 +1137,10 @@ function configurarEventosUI() {
             });
         });
 
-        mostrarLoader(true, "Generando Preguntas", "Conectando con Gemini API...");
+        const nombreProveedor = proveedorSelect.value === "claude" ? "Claude" : "Gemini";
+        mostrarLoader(true, "Generando Preguntas", `Conectando con ${nombreProveedor} API...`);
         try {
-            const resData = await solicitarPreguntasGemini(temasSeleccionados, numPreguntas, false);
+            const resData = await solicitarPreguntasIA(temasSeleccionados, numPreguntas, false);
             mostrarLoader(false);
             if (resData.preguntas && resData.preguntas.length > 0) {
                 iniciarTestEntrenamiento(resData.preguntas);
@@ -1107,8 +1181,8 @@ function configurarEventosUI() {
 
         mostrarLoader(true, "Generando Simulacro Oficial", "Esto puede tomar unos segundos...");
         try {
-            const p1Data = await solicitarPreguntasGemini(todosLosTemas, 80, false);
-            const p2Data = await solicitarPreguntasGemini(temasSupuesto, 20, true, bloqueSupestoObj.nombre);
+            const p1Data = await solicitarPreguntasIA(todosLosTemas, 80, false);
+            const p2Data = await solicitarPreguntasIA(temasSupuesto, 20, true, bloqueSupestoObj.nombre);
             
             mostrarLoader(false);
             iniciarSimulacro(p1Data.preguntas, p2Data.preguntas, 120, p2Data.escenario);
@@ -1132,7 +1206,7 @@ function configurarEventosUI() {
 
         mostrarLoader(true, "Generando Segunda Parte práctica", "Creando el supuesto y sus 20 preguntas...");
         try {
-            const p2Data = await solicitarPreguntasGemini(
+            const p2Data = await solicitarPreguntasIA(
                 temasSupuesto,
                 20,
                 true,

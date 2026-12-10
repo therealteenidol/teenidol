@@ -76,9 +76,10 @@
                             <hr/>
                             <p>Temario actualizado 2026</p>
                             <div class="hero-actions">
-                                <button class="btn btn-outline" data-action="nav" data-target="temario">Consultar Temario</button>
+                                
                                 <button class="btn btn-primary" data-action="nav" data-target="nuevo-test">Iniciar Test</button>
                                 <button class="btn btn-secondary" data-action="nav" data-target="simulacro">Simulacro Oficial</button>
+                                <button class="btn btn-secondary" data-action="nav" data-target="temario">Consultar Temario</button>
                             </div>
                         </div>
                     </div>
@@ -498,15 +499,23 @@
                         <h2>Configuración de la Aplicación</h2>
 
                         <div class="config-section margin-top-medium">
-                            <h3>API Key de Google Gemini</h3>
-                            <p>Esta aplicación requiere una clave de API de Gemini para generar preguntas dinámicas.</p>
+                            <h3>Proveedor de inteligencia artificial</h3>
+                            <p>Elige Gemini o Claude para generar preguntas y simulacros. Cada proveedor utiliza su propia clave de API.</p>
 
                             <div class="alert alert-info">
-                                🔒 <strong>Aviso de seguridad:</strong> La API key se almacena localmente en tu navegador (localStorage). Es adecuada para uso individual/local.
+                                🔒 <strong>Aviso de seguridad:</strong> Las claves se guardan localmente en este navegador (localStorage) y se envían directamente al proveedor elegido. Usa esta opción solo en un dispositivo de confianza.
                             </div>
 
                             <div class="form-group margin-top-small">
-                                <label for="api-key-input">Gemini API Key:</label>
+                                <label for="ai-provider-select">Proveedor:</label>
+                                <select id="ai-provider-select" class="form-control">
+                                    <option value="gemini">Google Gemini</option>
+                                    <option value="claude">Anthropic Claude</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group margin-top-small">
+                                <label id="api-key-label" for="api-key-input">Gemini API Key:</label>
                                 <div class="input-group">
                                     <input type="password" id="api-key-input" class="form-control" placeholder="AIzaSy...">
                                     <button type="button" id="btn-toggle-api-key" class="btn btn-outline">👁️</button>
@@ -518,8 +527,8 @@
                                 <button type="button" id="btn-delete-api-key" class="btn btn-danger">Eliminar Clave</button>
                             </div>
 
-                            <p class="margin-top-small">
-                                ¿No tienes una API Key? <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Consíguela gratis en Google AI Studio ↗</a>
+                            <p id="api-key-help" class="margin-top-small">
+                                ¿No tienes una API Key? <a id="api-key-link" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Consíguela en Google AI Studio ↗</a>
                             </p>
                         </div>
 
@@ -558,7 +567,7 @@
         <div class="spinner-card">
             <div class="spinner"></div>
             <h3 id="loading-title">Generando Preguntas</h3>
-            <p id="loading-subtitle">Conectando con Gemini API...</p>
+            <p id="loading-subtitle">Conectando con el proveedor seleccionado...</p>
         </div>
     </div>
     

@@ -4,43 +4,67 @@
  */
 
 // ============================================================
-// 1. PROGRAMA TAI DE INGRESO LIBRE (BOE-A-2025-26262)
+// 1. PROGRAMA TAI DE INGRESO LIBRE (BOE-A-2026-24839)
 // ============================================================
 const TEMARIO = [
     {
         id: "bloque-1",
         numero: "I",
-        nombre: "Administración electrónica y transparencia",
+        nombre: "Organización del Estado y Administración electrónica",
         temas: [
             {
                 id: "bloque-1-tema-1",
                 numero: 1,
-                nombre: "La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.",
-                contenido: "Sociedad de la información. Identidad y firma electrónica y su régimen jurídico. DNI electrónico. Agenda Digital para España."
+                nombre: "La Constitución Española de 1978. Derechos y deberes fundamentales. Su garantía y suspensión. La Corona: funciones constitucionales del Rey.",
+                contenido: "Constitución Española de 1978. Derechos y deberes fundamentales, garantía y suspensión. La Corona y las funciones constitucionales del Rey."
             },
             {
                 id: "bloque-1-tema-2",
                 numero: 2,
-                nombre: "La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales.",
-                contenido: "Protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales."
+                nombre: "Las Cortes Generales: atribuciones del Congreso de los Diputados y del Senado. El Tribunal Constitucional: composición y atribuciones. El Defensor del Pueblo.",
+                contenido: "Cortes Generales y atribuciones del Congreso de los Diputados y del Senado. Tribunal Constitucional: composición y atribuciones. Defensor del Pueblo."
             },
             {
                 id: "bloque-1-tema-3",
                 numero: 3,
-                nombre: "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. Gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Normas técnicas de Interoperabilidad. Infraestructuras y servicios comunes en materia de administración electrónica.",
-                contenido: "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. Gestión electrónica de procedimientos administrativos, registros y notificaciones. Uso de medios electrónicos. Esquema Nacional de Seguridad (ENS), Esquema Nacional de Interoperabilidad (ENI), Normas Técnicas de Interoperabilidad e infraestructuras y servicios comunes de administración electrónica."
+                nombre: "El Gobierno: composición, nombramiento y cese. Las funciones del Gobierno. Relaciones entre el Gobierno y las Cortes Generales.",
+                contenido: "Gobierno: composición, nombramiento y cese. Funciones del Gobierno y relaciones con las Cortes Generales."
             },
             {
                 id: "bloque-1-tema-4",
                 numero: 4,
-                nombre: "La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.",
-                contenido: "Ley 19/2013, de transparencia, acceso a la información pública y buen gobierno. Agenda 2030 y Objetivos de Desarrollo Sostenible (ODS)."
+                nombre: "El texto refundido del Estatuto Básico del Empleado Público y demás normativa de aplicación: derechos y deberes, formas de provisión de puestos, promoción interna y carrera profesional; situaciones administrativas, incompatibilidades y régimen sancionador. La Ley 19/2013, de 9 de diciembre, de transparencia, acceso a la información pública y buen gobierno. La Agenda 2030 y los Objetivos de Desarrollo Sostenible.",
+                contenido: "Texto refundido del Estatuto Básico del Empleado Público: derechos y deberes, provisión de puestos, promoción interna, carrera profesional, situaciones administrativas, incompatibilidades y régimen sancionador. Ley 19/2013 de transparencia y Agenda 2030 con sus Objetivos de Desarrollo Sostenible."
             },
             {
                 id: "bloque-1-tema-5",
                 numero: 5,
-                nombre: "Políticas de igualdad y contra la violencia de género. Políticas de igualdad de trato y no discriminación de las personas LGTBI. Discapacidad y dependencia.",
-                contenido: "Políticas de igualdad y contra la violencia de género. Igualdad de trato y no discriminación de las personas LGTBI. Régimen de discapacidad y dependencia."
+                nombre: "Políticas de igualdad y contra la violencia de género. Políticas de igualdad de trato y no discriminación de las personas LGTBI. Discapacidad y dependencia: régimen jurídico.",
+                contenido: "Políticas de igualdad y contra la violencia de género. Igualdad de trato y no discriminación de las personas LGTBI. Régimen jurídico de discapacidad y dependencia."
+            },
+            {
+                id: "bloque-1-tema-6",
+                numero: 6,
+                nombre: "La sociedad de la información. Identidad y firma electrónica: régimen jurídico. El DNI electrónico. La Agenda Digital para España.",
+                contenido: "Sociedad de la información. Identidad y firma electrónica y su régimen jurídico. DNI electrónico. Agenda Digital para España."
+            },
+            {
+                id: "bloque-1-tema-7",
+                numero: 7,
+                nombre: "La protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y su adaptación al ordenamiento jurídico español.",
+                contenido: "Protección de datos personales y su régimen jurídico: principios, derechos y obligaciones. Derechos digitales. Reglamento europeo de inteligencia artificial y adaptación al ordenamiento jurídico español."
+            },
+            {
+                id: "bloque-1-tema-8",
+                numero: 8,
+                nombre: "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. La gestión electrónica de los procedimientos administrativos: registros, notificaciones y uso de medios electrónicos. Esquema Nacional de Seguridad y de Interoperabilidad. Guías CCN-STIC 800. Normas técnicas de Interoperabilidad.",
+                contenido: "Acceso electrónico de los ciudadanos a los servicios públicos y normativa de desarrollo. Gestión electrónica de procedimientos administrativos, registros y notificaciones. Uso de medios electrónicos. Esquema Nacional de Seguridad (ENS), Esquema Nacional de Interoperabilidad (ENI), guías CCN-STIC 800 y Normas Técnicas de Interoperabilidad."
+            },
+            {
+                id: "bloque-1-tema-9",
+                numero: 9,
+                nombre: "Instrumentos para el acceso electrónico a las Administraciones públicas: sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica.",
+                contenido: "Sedes electrónicas, canales y puntos de acceso, identificación y autenticación. Infraestructuras y servicios comunes en materia de administración electrónica."
             }
         ]
     },
@@ -52,20 +76,38 @@ const TEMARIO = [
             {
                 id: "bloque-2-tema-1",
                 numero: 1,
-                nombre: "Informática básica. Representación y comunicación de la información: elementos constitutivos, características y funciones. Arquitectura de ordenadores. Componentes internos de los equipos microinformáticos. Periféricos: conectividad y administración. Elementos de impresión, almacenamiento, visualización y digitalización.",
-                contenido: "Conceptos básicos de informática y representación y comunicación de la información. Elementos constitutivos, características y funciones de un sistema de información. Arquitectura de ordenadores y componentes internos de equipos microinformáticos. Periféricos, conectividad y administración; elementos de impresión, almacenamiento, visualización y digitalización."
+                nombre: "Informática básica. Representación y comunicación de la información: elementos constitutivos de un sistema de información. Características y funciones. Arquitectura de ordenadores. Componentes internos de los equipos microinformáticos.",
+                contenido: "Conceptos básicos de informática y representación y comunicación de la información. Elementos constitutivos de un sistema de información, características y funciones. Arquitectura de ordenadores y componentes internos de equipos microinformáticos."
             },
             {
                 id: "bloque-2-tema-2",
                 numero: 2,
-                nombre: "Tipos abstractos y estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.",
-                contenido: "Tipos abstractos de datos y estructuras de datos. Organización de ficheros. Algoritmos. Formatos de información y ficheros."
+                nombre: "Periféricos: conectividad y administración. Elementos de impresión. Elementos de almacenamiento. Elementos de visualización y digitalización. Elementos de videoconferencia.",
+                contenido: "Conectividad y administración de periféricos. Impresión, almacenamiento, visualización, digitalización y videoconferencia."
             },
             {
                 id: "bloque-2-tema-3",
                 numero: 3,
+                nombre: "Tipos abstractos y estructuras de datos. Organizaciones de ficheros. Algoritmos. Formatos de información y ficheros.",
+                contenido: "Tipos abstractos de datos y estructuras de datos. Organización de ficheros. Algoritmos. Formatos de información y ficheros."
+            },
+            {
+                id: "bloque-2-tema-4",
+                numero: 4,
                 nombre: "Sistemas operativos. Características técnicas y elementos constitutivos. Sistemas Windows. Sistemas Unix y Linux. Sistemas operativos para dispositivos móviles.",
                 contenido: "Características técnicas y elementos constitutivos de los sistemas operativos. Sistemas Windows, Unix y Linux, y sistemas operativos para dispositivos móviles."
+            },
+            {
+                id: "bloque-2-tema-5",
+                numero: 5,
+                nombre: "Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL: características y componentes.",
+                contenido: "Sistemas de gestión de bases de datos relacionales, orientados a objetos y NoSQL. Características y componentes."
+            },
+            {
+                id: "bloque-2-tema-6",
+                numero: 6,
+                nombre: "Fundamentos de inteligencia artificial, tecnologías asociadas y áreas de aplicación. Uso responsable y riesgos. Inteligencia de negocio y cuadros de mando. OLTP y OLAP.",
+                contenido: "Fundamentos de inteligencia artificial y tecnologías asociadas. Áreas de aplicación, uso responsable y riesgos. Inteligencia de negocio, cuadros de mando, OLTP y OLAP."
             }
         ]
     },
@@ -121,6 +163,12 @@ const TEMARIO = [
                 numero: 8,
                 nombre: "Accesibilidad, diseño universal y usabilidad. Tecnologías, productos y servicios de la sociedad de la información. Confidencialidad y disponibilidad en puestos de usuario final. Seguridad en el desarrollo de sistemas.",
                 contenido: "Accesibilidad, diseño universal y usabilidad de tecnologías, productos y servicios relacionados con la sociedad de la información. Confidencialidad y disponibilidad de la información en puestos de usuario final. Conceptos de seguridad en el desarrollo de sistemas."
+            },
+            {
+                id: "bloque-3-tema-9",
+                numero: 9,
+                nombre: "Repositorios: estructura y actualización. Generación de código y documentación. Metodologías de desarrollo de aplicaciones: enfoques clásicos y ágiles. Modelos de integración continua: herramientas y aplicaciones. Pruebas. Programas para control de versiones. Plataformas de desarrollo colaborativo de software.",
+                contenido: "Repositorios y actualización. Generación de código y documentación. Metodologías clásicas y ágiles, integración continua, pruebas, control de versiones y plataformas de desarrollo colaborativo."
             }
         ]
     },
@@ -144,8 +192,8 @@ const TEMARIO = [
             {
                 id: "bloque-4-tema-3",
                 numero: 3,
-                nombre: "Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios.",
-                contenido: "Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios."
+                nombre: "Administración de servidores de correo electrónico y sus protocolos. Administración de contenedores y microservicios. Cloud Computing. IaaS, PaaS, SaaS. Nubes privadas, públicas e híbridas.",
+                contenido: "Administración de servidores de correo electrónico y sus protocolos. Contenedores y microservicios. Cloud Computing: IaaS, PaaS y SaaS, y nubes privadas, públicas e híbridas."
             },
             {
                 id: "bloque-4-tema-4",
@@ -182,6 +230,12 @@ const TEMARIO = [
                 numero: 9,
                 nombre: "Seguridad y protección en redes de comunicaciones. Seguridad perimetral. Acceso remoto seguro a redes. Redes privadas virtuales (VPN). Seguridad en el puesto del usuario.",
                 contenido: "Seguridad y protección en redes de comunicaciones. Seguridad perimetral, acceso remoto seguro, redes privadas virtuales (VPN) y seguridad en el puesto del usuario."
+            },
+            {
+                id: "bloque-4-tema-10",
+                numero: 10,
+                nombre: "Redes locales. Tipología. Técnicas de transmisión. Métodos de acceso. Dispositivos de interconexión.",
+                contenido: "Redes locales: tipología, técnicas de transmisión, métodos de acceso y dispositivos de interconexión."
             }
         ]
     }
@@ -232,6 +286,7 @@ function inicializarApp() {
     cargarTema();
     actualizarBadgeAPI();
     renderizarInicio();
+    renderizarTemario();
     renderizarSelectorTemario();
     configurarEventosUI();
 }
@@ -368,6 +423,62 @@ function renderizarInicio() {
     document.getElementById("dash-porcentaje").textContent = `${pctAcierto}%`;
     document.getElementById("dash-nota-media").textContent = notaMedia;
 }
+
+function renderizarTemario() {
+    const container = document.getElementById("temario-estudio-container");
+    const searchInput = document.getElementById("temario-search");
+    const noResults = document.getElementById("temario-no-results");
+
+    container.textContent = "";
+    TEMARIO.forEach(bloque => {
+        const bloqueDetails = document.createElement("details");
+        bloqueDetails.className = "study-block";
+        bloqueDetails.open = true;
+
+        const bloqueSummary = document.createElement("summary");
+        bloqueSummary.textContent = `BLOQUE ${bloque.numero}: ${bloque.nombre}`;
+        bloqueDetails.appendChild(bloqueSummary);
+
+        bloque.temas.forEach(tema => {
+            const temaDetails = document.createElement("details");
+            temaDetails.className = "study-topic";
+            temaDetails.dataset.searchText = `${bloque.nombre} Tema ${tema.numero} ${tema.nombre}`.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+            const temaSummary = document.createElement("summary");
+            temaSummary.textContent = `Tema ${tema.numero}`;
+            const temaContenido = document.createElement("p");
+            temaContenido.textContent = tema.nombre;
+
+            temaDetails.append(temaSummary, temaContenido);
+            bloqueDetails.appendChild(temaDetails);
+        });
+
+        container.appendChild(bloqueDetails);
+    });
+
+    searchInput.addEventListener("input", () => {
+        const query = searchInput.value.toLocaleLowerCase("es").normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim();
+        let visibleThemes = 0;
+
+        container.querySelectorAll(".study-block").forEach(bloque => {
+            const temas = bloque.querySelectorAll(".study-topic");
+            let visibleInBlock = 0;
+
+            temas.forEach(tema => {
+                const visible = !query || tema.dataset.searchText.includes(query);
+                tema.hidden = !visible;
+                if (visible) visibleInBlock++;
+            });
+
+            bloque.hidden = visibleInBlock === 0;
+            if (query && visibleInBlock > 0) bloque.open = true;
+            visibleThemes += visibleInBlock;
+        });
+
+        noResults.classList.toggle("hidden", visibleThemes > 0);
+    });
+}
+
 function renderizarSelectorTemario() {
     const container = document.getElementById("bloques-selector-container");
     container.innerHTML = "";

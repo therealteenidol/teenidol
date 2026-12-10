@@ -24,6 +24,9 @@
                 <button class="nav-btn" data-view="inicio">
                     <span class="icon">🏠</span> <span class="label">Inicio</span>
                 </button>
+                <button class="nav-btn" data-view="temario">
+                    <span class="icon">📖</span> <span class="label">Temario</span>
+                </button>
                 <button class="nav-btn" data-view="nuevo-test">
                     <span class="icon">📝</span> <span class="label">Nuevo Test</span>
                 </button>
@@ -73,6 +76,7 @@
                             <hr/>
                             <p>Temario actualizado 2026</p>
                             <div class="hero-actions">
+                                <button class="btn btn-outline" data-action="nav" data-target="temario">Consultar Temario</button>
                                 <button class="btn btn-primary" data-action="nav" data-target="nuevo-test">Iniciar Test</button>
                                 <button class="btn btn-secondary" data-action="nav" data-target="simulacro">Simulacro Oficial</button>
                             </div>
@@ -83,7 +87,7 @@
                         <span class="syllabus-update-icon" aria-hidden="true">✓</span>
                         <div>
                             <strong>Temario revisado para la preparación en 2026</strong>
-                            <p>Basado en la convocatoria de ingreso libre TAI publicada en el BOE el 22 de diciembre de 2025 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26262" target="_blank" rel="noopener">BOE-A-2025-26262</a>), cuyo proceso se desarrolla en 2026. La próxima convocatoria puede introducir cambios.</p>
+                            <p>Basado en la convocatoria de ingreso libre TAI publicada en el BOE el 26 de noviembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839" target="_blank" rel="noopener">BOE-A-2026-24839</a>). Programa compuesto por 34 temas en cuatro bloques.</p>
                         </div>
                     </aside>
 
@@ -141,11 +145,26 @@
                     </div>
                 </section>
 
+                <!-- VISTA TEMARIO -->
+                <section id="view-temario" class="view-section">
+                    <div class="card">
+                        <h2>Temario oficial TAI 2026</h2>
+                        <p class="subtitle">Consulta los 34 temas de la convocatoria BOE-A-2026-24839. Despliega cada tema para leer su contenido, sin iniciar tests.</p>
+                        <div class="form-group">
+                            <label for="temario-search">Buscar en el temario</label>
+                            <input type="search" id="temario-search" class="form-control" placeholder="Buscar por tema o contenido..." autocomplete="off">
+                        </div>
+                        <div id="temario-estudio-container" class="study-syllabus"></div>
+                        <p id="temario-no-results" class="notice-card hidden">No hay temas que coincidan con la búsqueda.</p>
+                        <p class="text-muted font-small margin-top-small">Fuente: <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839" target="_blank" rel="noopener">BOE-A-2026-24839, anexo V</a>.</p>
+                    </div>
+                </section>
+
                 <!-- VISTA NUEVO TEST -->
                 <section id="view-nuevo-test" class="view-section">
                     <div class="card">
                         <h2>Configurar Nuevo Test (Modo Entrenamiento)</h2>
-                        <p class="subtitle">Selecciona los bloques y temas sobre los que deseas practicar. Programa basado en la convocatoria de ingreso libre publicada en el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2025-26262" target="_blank" rel="noopener">BOE de 22 de diciembre de 2025</a>, cuyo proceso se desarrolla en 2026. La próxima convocatoria puede modificar el programa.</p>
+                        <p class="subtitle">Selecciona los bloques y temas sobre los que deseas practicar. Programa basado en la convocatoria de ingreso libre publicada en el <a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839" target="_blank" rel="noopener">BOE de 26 de noviembre de 2026</a>. Temario actualizado: 34 temas.</p>
 
                         <form id="form-nuevo-test" onsubmit="event.preventDefault();">
                             <div class="form-group">
@@ -431,7 +450,7 @@
                 <section id="view-informacion" class="view-section">
                     <div class="card">
                         <h2>Información Oficial de la Oposición TAI</h2>
-                        <p class="subtitle">Estructura de referencia según la convocatoria AGE de ingreso libre publicada en el BOE el 22 de diciembre de 2025. La convocatoria de 2027 podría modificarla.</p>
+                        <p class="subtitle">Estructura de referencia según la convocatoria AGE de ingreso libre publicada en el BOE el 26 de noviembre de 2026 (<a href="https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24839" target="_blank" rel="noopener">BOE-A-2026-24839</a>).</p>
 
                         <div class="info-details-body">
                             <h3>Estructura del Ejercicio Único</h3>

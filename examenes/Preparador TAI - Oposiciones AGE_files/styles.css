@@ -1452,6 +1452,37 @@ input[type="radio"] {
     margin-top: 0;
 }
 
+.study-block {
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius);
+    margin-top: 0.75rem;
+    overflow: hidden;
+}
+
+.study-block > summary {
+    padding: 0.9rem 1rem;
+    background: var(--bg-primary);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.study-topic {
+    margin: 0 1rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.study-topic > summary {
+    padding: 0.75rem 0;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.study-topic > p {
+    padding: 0 0 0.9rem 1rem;
+    color: var(--text-secondary);
+}
+
 .info-box-highlight {
     border-left: 3px solid var(--accent-color);
 }

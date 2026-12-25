@@ -1,9 +1,9 @@
 window.onload = function () {
-  // Ofuscación del número de teléfono
+  /* Ofuscación del número de teléfono
   const phone = "652" + "681" + "155";
   document.getElementById("phone").innerHTML =
     "Teléfono: <a href='tel:" + phone + "' class='green'>" + phone + "</a>";
-
+*/
   const skills = [
     "Inicializanbdo habilidades técnicas",
     "Cargando experiencia",
